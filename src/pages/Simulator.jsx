@@ -48,14 +48,21 @@ export default function Simulator() {
     return { ...result, event };
   }, [inputs, industry, state.cash, state.month, previewEvent]);
 
-  const run = () => {
+  const run = async () => {
     setRunning(true);
-    setTimeout(() => {
-      runMonth(inputs);
-      notify(`Month ${monthLabel(state.month)} simulated — ${preview.netProfit >= 0 ? 'profit' : 'loss'} of ${INRk(preview.netProfit)}`, preview.netProfit >= 0 ? 'success' : 'warning');
+    try {
+      const nextState = await runMonth(inputs);
+      if (nextState) {
+        const result = nextState.history[nextState.history.length - 1];
+        notify(
+          `Month ${monthLabel(result.month)} simulated — ${result.netProfit >= 0 ? 'profit' : 'loss'} of ${INRk(result.netProfit)}`,
+          result.netProfit >= 0 ? 'success' : 'warning',
+        );
+        setPreviewEvent(null);
+      }
+    } finally {
       setRunning(false);
-      setPreviewEvent(null);
-    }, 600);
+    }
   };
 
   const results = [

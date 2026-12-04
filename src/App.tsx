@@ -31,7 +31,10 @@ function Router() {
 }
 
 function Shell() {
-  const { route } = useApp();
+  const { route, ready } = useApp();
+  if (!ready) {
+    return <main className="grid min-h-screen place-items-center bg-bg-base text-sm text-ink-secondary">Connecting to BizVista…</main>;
+  }
   return (
     <AppLayout>
       <Router key={route} />

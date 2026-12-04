@@ -32,20 +32,20 @@ export default function BusinessSetup() {
     return Object.keys(e).length === 0;
   };
 
-  const submit = (ev) => {
+  const submit = async (ev) => {
     ev.preventDefault();
     if (!validate()) {
       notify('Please fix the highlighted fields', 'warning');
       return;
     }
-    createBusiness({
+    const created = await createBusiness({
       companyName: form.companyName.trim(),
       founderName: form.founderName.trim(),
       industry: form.industry,
       startingCapital: form.startingCapital,
       description: form.description.trim(),
     });
-    notify('Your business has been created', 'success');
+    if (created) notify('Your business has been created', 'success');
   };
 
   return (

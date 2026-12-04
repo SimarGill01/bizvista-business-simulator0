@@ -31,24 +31,26 @@ export default function Settings() {
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
-  const save = () => {
+  const save = async () => {
     if (!form.companyName.trim() || !form.founderName.trim()) {
       notify('Company and founder name cannot be empty', 'warning');
       return;
     }
-    updateBusiness({
+    const updated = await updateBusiness({
       companyName: form.companyName.trim(),
       founderName: form.founderName.trim(),
       industry: form.industry,
       description: form.description.trim(),
     });
+    if (!updated) return;
     setSaved(true);
     notify('Company information updated', 'success');
     setTimeout(() => setSaved(false), 2000);
   };
 
-  const confirmReset = () => {
-    resetSimulation();
+  const confirmReset = async () => {
+    const reset = await resetSimulation();
+    if (!reset) return;
     notify('Simulation reset', 'info');
     setResetOpen(false);
   };
@@ -123,7 +125,9 @@ export default function Settings() {
               Replace your current business with the polished demo company <strong className="text-ink-primary">NovaTech Solutions</strong> and 8 months of realistic simulated history.
             </p>
             <button
-              onClick={() => { restoreSample(); notify('Sample business restored', 'success'); }}
+              onClick={async () => {
+                if (await restoreSample()) notify('Sample business restored', 'success');
+              }}
               className="btn btn-secondary mt-4"
             >
               <Sparkles size={16} /> Restore sample business

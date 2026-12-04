@@ -23,6 +23,10 @@ export default function Landing() {
     else navigate('setup');
   };
 
+  const tryDemo = async () => {
+    if (await restoreSample()) notify('Sample business restored', 'success');
+  };
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-bg-base text-ink-primary">
       {/* ambient background */}
@@ -34,7 +38,7 @@ export default function Landing() {
         <Logo size="lg" />
         <div className="flex items-center gap-3">
           <button
-            onClick={() => { restoreSample(); notify('Sample business restored', 'success'); }}
+            onClick={tryDemo}
             className="hidden rounded-xl border border-line bg-bg-card/60 px-4 py-2 text-sm font-medium text-ink-secondary transition hover:text-ink-primary sm:inline-flex"
           >
             Try demo
@@ -68,7 +72,7 @@ export default function Landing() {
               Build Your Empire <ArrowRight size={18} />
             </button>
             <button
-              onClick={() => { restoreSample(); notify('Sample business restored', 'success'); }}
+              onClick={tryDemo}
               className="btn btn-ghost px-5 py-3 text-base"
             >
               Explore demo business
